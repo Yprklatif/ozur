@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bir Özür 💔</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 320px;
+    text-align: center;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.yes {
+    background: #ff5e78;
+    color: white;
+}
+.no {
+    background: #ccc;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h2>Sana bir şey söylemem lazım 💭</h2>
+    <p id="text">
+        Seni kırdım… bunun farkındayım 😔<br><br>
+        Gerçekten pişmanım.<br><br>
+        Beni affeder misin?
+    </p>
+    <button class="yes" onclick="yes()">EVET</button>
+    <button class="no" onclick="no()">HAYIR</button>
+</div>
+
+<script>
+let step = 0;
+
+function no() {
+    step++;
+    const text = document.getElementById("text");
+    if (step === 1) {
+        text.innerHTML = "Bunu böyle hissetmen çok normal 😞<br><br>Tekrar düşünür müsün?";
+    } else if (step === 2) {
+        text.innerHTML = "Kalbimden özür diliyorum 🥺<br>Seni üzmek istemezdim…";
+    } else {
+        text.innerHTML = "Tamam… kaçış yok 😌<br><br>Son kez soruyorum 💖";
+        document.querySelector(".no").innerText = "EVET";
+    }
+}
+
+function yes() {
+    document.getElementById("card").innerHTML = `
+        <h1>🤍 TEŞEKKÜR EDERİM 🤍</h1>
+        <p>
+        Beni affettiğin için çok mutluyum 💖<br><br>
+        Hatalarımı telafi edeceğim.<br>
+        Söz veriyorum.
+        </p>
+    `;
+}
+</script>
+
+</body>
+</html>
